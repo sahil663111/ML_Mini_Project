@@ -34,7 +34,6 @@ Use Python 3.12 and `requirements-lock.txt` to reproduce the installed package v
 | Data atlas | Feature dictionary, target balance, fuel profiles, correlations, data audit |
 | Cluster explorer | PCA scatter view, K selection, 5 algorithms, profiles and evaluation |
 | Feature lab | Permutation importance, mutual information, forward/backward selection, embedded selection, PCA comparison |
-| Learning lab | Apriori rules, Find-S, finite list-then-eliminate with exact S/G boundaries, simulated Q-learning |
 | Syllabus map | Six-unit mapping and explicit gaps |
 | History | Last 30 predictions saved in SQLite |
 
@@ -46,7 +45,7 @@ Use Python 3.12 and `requirements-lock.txt` to reproduce the installed package v
 
 **Clustering (5 methods):** K-means, DBSCAN, spectral clustering, Ward agglomerative clustering, complete-linkage hierarchical clustering. These use the four acoustic measurements and never STATUS. PCA is display-only. K-means compares K=1…8 for inertia and K=2…8 for silhouette.
 
-Find-S, finite hypothesis enumeration, Apriori, and Q-learning are readable implementations in `backend/learning.py`. The original notebook preserves its manual K-means implementation in `docs/original_notebook.ipynb`; the app's clustering comparison uses scikit-learn.
+The original notebook preserves its manual K-means implementation in `docs/original_notebook.ipynb`; the app's clustering comparison uses scikit-learn.
 
 ## Scientific protocol
 
@@ -66,8 +65,6 @@ Classification needs measured airflow and sound level. The separate airflow esti
 
 Setting search uses development data and model scores on fitted settings. It is an exploratory ranking with optimistic in-sample scores. It is not a verified physical optimum or an instruction to operate equipment.
 
-Q-learning operates on a **synthetic MDP**, using training extinction fractions as rewards and invented neighboring-bin transitions. The data contain no real state transitions. No real-world fire-control claim is made.
-
 The project does **not** claim implemented transfer learning, one/few-shot evaluation, multimodal learning, autoencoders, or hardware TinyML. These need additional designs, paired data, or device measurements. See `docs/PROJECT_GUIDE.md` for a credible extension plan and viva flow. This is a local single-user research demo, not a publicly hardened deployment.
 
 ## Layout
@@ -76,7 +73,6 @@ The project does **not** claim implemented transfer learning, one/few-shot evalu
 frontend/              Browser UI; native ES modules, responsive CSS, SVG charts
 backend/app.py         HTTP API, input validation, inference, search, SQLite history
 backend/train.py       Dataset audit, splits, pipelines, experiments, exports
-backend/learning.py    Inspectable concept/rule/RL teaching algorithms
 data/acoustic.xlsx     Copy of the user's supplied spreadsheet
 artifacts/             report.json, splits.json, models.joblib, history.sqlite
 docs/                  Original notebook, project guide, assignment review preview

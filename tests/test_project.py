@@ -1,11 +1,9 @@
 import json
 import sqlite3
-import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 from backend.app import app, state
 from backend.train import ROOT, read_data, split_data, FEATURES
-from backend.learning import concept_lab, q_learning
 
 
 @pytest.fixture(scope='module')
@@ -45,6 +43,7 @@ def test_report_and_champion_selection(client):
     winner = max(report['classification'],key=lambda r:r['validation_f1'])
     assert winner['name']==report['protocol']['winner']
     assert len(report['classification'])>=17
+    assert not {'concept', 'rules', 'rl'} & report.keys()
     assert sum(map(sum,winner['confusion']))==report['protocol']['splits']['test']['rows']
     assert client.get('/api/health').json()['status']=='ready'
 
@@ -102,12 +101,3 @@ def test_exports_and_frontend(client):
         assert client.get(route).status_code==200
 
 
-def test_concepts_and_rl_reproducibility():
-    training=split_data(read_data())[0]
-    concept=concept_lab(training)
-    counts=[step['remaining'] for step in concept['trace']]
-    assert all(a>=b for a,b in zip(counts,counts[1:]))
-    rl=q_learning(training)
-    assert rl==q_learning(training)
-    assert np.shape(rl['policy'])==(5,5)
-    assert len(rl['returns'])==350

@@ -13,8 +13,8 @@ It answers three different questions with appropriately different targets and un
 3. **Model arena (90 seconds).** Compare scaled and unscaled KNN, logistic with/without PCA, and the four SVM kernels. Explain why the champion stays the validation winner even if another model edges ahead on the test set. Inspect false positives: predicted extinction when the flame remained lit.
 4. **Regression (45 seconds).** Compare the straight-line baseline with polynomial degrees and a tree. Show residuals. Explain that this is setting-level airflow estimation, not extinction probability or extinction time.
 5. **Cluster explorer (60 seconds).** Switch K-means to DBSCAN. Explain noise, silhouette, and why two-dimensional PCA is only a projection. Explain that extinction labels were attached after clustering for interpretation.
-6. **Feature and learning labs (60 seconds).** Show permutation importance and one feature selector. Point to an Apriori rule with support/confidence/lift. Show the finite concept-learning trace and a contradiction that empties the hypothesis space.
-7. **RL and reproducibility (30 seconds).** State plainly that the grid is a simulated MDP. Explain one Bellman update, then download the JSON report and show the syllabus map.
+6. **Feature lab (60 seconds).** Show permutation importance and compare forward, backward, and embedded feature selection. Explain why correlated measurements can share importance.
+7. **Reproducibility (30 seconds).** Download the JSON report and show the syllabus map, saved split manifest, and dataset checksum.
 
 ## Architecture
 
@@ -44,10 +44,6 @@ The UI has no fabricated metrics and no external chart service. FastAPI serves t
 
 **Why use MultinomialNB on these measurements?** It is a syllabus comparison using nonnegative scaled inputs; its count-generation assumption is not a natural physical model of these measurements. GaussianNB is also included, and its conditional independence assumptions are limited by correlated acoustic features.
 
-**Why can the version space become empty?** The deliberately small conjunctive hypothesis language cannot represent every noisy or conflicting outcome after discretization. That is evidence about inductive bias, not a program failure.
-
-**Does the RL policy extinguish a real flame?** No. There are no sequential trajectories in the file. States, adjacent moves, and step penalties are an illustrative model; only reward fractions come from training observations.
-
 **What does the model generalize to?** Unseen distance–frequency combinations within one experimental grid under the supplied apparatus and measured-input conditions. New equipment, new fuel chemistry, or out-of-range settings require independent data.
 
 ## Extension plan for a larger submission
@@ -67,4 +63,4 @@ The UI has no fabricated metrics and no external chart service. FastAPI serves t
 
 The brief contains different datasets for different assignments (tumor, Spotify, gas sensor, banking, synthetic curves). This project adapts the techniques to the acoustic dataset; it does not claim to reproduce every exact assignment grid. K and tree-depth variants are compact validation experiments. Regression includes degree four and SVR, which extend the original notebook. The app's K-means uses the library implementation; the original notebook retains the from-scratch version for explanation.
 
-Do not describe all advanced syllabus phrases as implemented. The live syllabus map lists the covered methods and marks simulation and future work explicitly.
+Do not describe all advanced syllabus phrases as implemented. The live syllabus map lists the covered methods and identifies future work explicitly.

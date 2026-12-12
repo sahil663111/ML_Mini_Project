@@ -30,7 +30,6 @@ from sklearn.inspection import permutation_importance
 from sklearn.metrics import (accuracy_score, precision_score, recall_score, f1_score, roc_auc_score,
     confusion_matrix, roc_curve, mean_absolute_error, mean_squared_error, r2_score,
     silhouette_score, homogeneity_score, completeness_score)
-from backend.learning import concept_lab, apriori, q_learning
 
 ROOT = Path(__file__).resolve().parents[1]
 NUMERIC = ['DISTANCE', 'FREQUENCY', 'DESIBEL', 'AIRFLOW']
@@ -208,7 +207,7 @@ def train():
         regression=sorted(reg_rows,key=lambda r:r['validation_rmse']),
         clustering=dict(results=cluster_rows,points=points.tolist(),labels=cluster_labels,elbow=elbows,pca_variance=pca.explained_variance_ratio_.tolist()),
         importance=[dict(feature=f,mean=m,std=s) for f,m,s in zip(FEATURES,importance.importances_mean,importance.importances_std)],
-        selection=selections,concept=concept_lab(tr),rules=apriori(tr),rl=q_learning(tr),
+        selection=selections,
         environment=dict(python=platform.python_version(),sklearn=sklearn.__version__,pandas=pd.__version__,numpy=np.__version__),
         training_seconds=time.perf_counter()-started)
     (ROOT/'artifacts/report.json').write_text(json.dumps(clean(report),indent=2,allow_nan=False),encoding='utf-8')
