@@ -1,0 +1,1 @@
+{"name":"sonic-acoustic-lab","private":true,"type":"module","scripts":{"check":"node --check frontend/app.js"}}
