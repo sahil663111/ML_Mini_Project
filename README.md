@@ -28,7 +28,7 @@ Use Python 3.12 and `requirements-lock.txt` to reproduce the installed package v
 | Workspace | Function |
 |---|---|
 | Overview | Real dataset counts, selected champion, validation leaderboard, evaluation protocol |
-| Prediction studio | Run all 23 classifiers on entered measurements; adjust threshold, inspect agreement and nearest development trial |
+| Prediction studio | Run all 18 classifiers on entered measurements; adjust threshold, inspect agreement and nearest development trial |
 | Setting search | Rank recorded development settings for fuel, size and maximum distance |
 | Model arena | Classification and regression results, ROC curves, confusion matrices, residuals, CSV export |
 | Data atlas | Feature dictionary, target balance, fuel profiles, correlations, data audit |
@@ -39,7 +39,7 @@ Use Python 3.12 and `requirements-lock.txt` to reproduce the installed package v
 
 ## Models
 
-**Classification (23 configurations):** majority baseline; logistic regression; logistic with PCA; raw/scaled/tuned KNN; Gaussian and Multinomial NB; linear/poly/RBF/sigmoid SVM; decision trees and depth variants; bagging; random forest; AdaBoost; gradient boosting; MLP neural network.
+**Classification (18 configurations):** majority baseline; logistic regression; logistic with PCA; raw/scaled/tuned KNN; Gaussian and Multinomial NB; linear/poly/RBF/sigmoid SVM; decision trees and depth variants.
 
 **Regression (10 configurations):** mean baseline, linear regression, polynomial degrees 2/3/4, scaled KNN, decision tree, linear/poly/RBF SVR. Target is measured AIRFLOW. Inputs are DISTANCE, FREQUENCY, DESIBEL. One observation per setting.
 
@@ -57,7 +57,7 @@ The original notebook preserves its manual K-means implementation in `docs/origi
 - Importance uses a separate training-only champion fit, evaluated on validation data. Cluster analysis uses all settings for descriptive exploration.
 - Saved split manifest, dataset checksum, environment versions and machine-readable report make the run inspectable.
 
-Initial run: validation-selected **MLP neural network**, test F1 approximately **0.9692**, accuracy **97.03%**. Selected airflow regressor: decision tree, test RMSE approximately **0.8023 m/s**. These are observations from this run, not performance guarantees.
+Initial run: validation-selected **SVM rbf**, test F1 approximately **0.9658**, accuracy **96.69%**. Selected airflow regressor: decision tree, test RMSE approximately **0.8023 m/s**. These are observations from this run, not performance guarantees.
 
 ## Boundaries and extensions
 

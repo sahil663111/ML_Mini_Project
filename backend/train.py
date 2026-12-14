@@ -21,8 +21,6 @@ from sklearn.neighbors import KNeighborsClassifier, KNeighborsRegressor
 from sklearn.naive_bayes import GaussianNB, MultinomialNB
 from sklearn.svm import SVC, SVR
 from sklearn.tree import DecisionTreeClassifier, DecisionTreeRegressor
-from sklearn.ensemble import RandomForestClassifier, BaggingClassifier, AdaBoostClassifier, GradientBoostingClassifier
-from sklearn.neural_network import MLPClassifier
 from sklearn.cluster import KMeans, DBSCAN, SpectralClustering, AgglomerativeClustering
 from sklearn.decomposition import PCA
 from sklearn.feature_selection import mutual_info_classif, SequentialFeatureSelector, SelectFromModel
@@ -77,11 +75,6 @@ def classifiers():
         *[(f'SVM {k}', SVC(kernel=k, C=5, probability=False, random_state=SEED), True, False)
           for k in ['linear', 'poly', 'rbf', 'sigmoid']],
         ('Decision tree', DecisionTreeClassifier(max_depth=10, min_samples_leaf=4, random_state=SEED), False, False),
-        ('Bagging', BaggingClassifier(n_estimators=35, random_state=SEED, n_jobs=1), False, False),
-        ('Random forest', RandomForestClassifier(n_estimators=120, min_samples_leaf=2, random_state=SEED, n_jobs=1), False, False),
-        ('AdaBoost', AdaBoostClassifier(n_estimators=70, random_state=SEED), False, False),
-        ('Gradient boosting', GradientBoostingClassifier(n_estimators=100, random_state=SEED), False, False),
-        ('Neural network', MLPClassifier(hidden_layer_sizes=(48,24), max_iter=350, random_state=SEED), True, False),
     ]
     return {name: make_pipeline(prep(scale, nonnegative), model) for name, model, scale, nonnegative in specs}
 
@@ -189,7 +182,7 @@ def train():
     for direction in ['forward','backward']:
         selector = SequentialFeatureSelector(numeric_model,n_features_to_select=2,direction=direction,cv=group_cv,scoring='f1').fit(x,tr.STATUS)
         selections[direction] = list(x.columns[selector.get_support()])
-    embedded = SelectFromModel(RandomForestClassifier(n_estimators=80,random_state=SEED)).fit(x,tr.STATUS)
+    embedded = SelectFromModel(DecisionTreeClassifier(max_depth=10,min_samples_leaf=4,random_state=SEED)).fit(x,tr.STATUS)
     selections['embedded'] = list(x.columns[embedded.get_support()])
     selections['mutual_information'] = dict(zip(NUMERIC,mutual_info_classif(x,tr.STATUS,random_state=SEED)))
     split_manifest = {name:sorted(part.setting_id.unique().tolist()) for name,part in zip(['train','validation','test'],[tr,va,te])}

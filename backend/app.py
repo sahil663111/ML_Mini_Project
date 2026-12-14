@@ -147,14 +147,20 @@ def search(query: Search):
     candidates = dev[(dev.FUEL==query.fuel)&(dev.SIZE==query.size)&(dev.DISTANCE<=query.max_distance)][FEATURES].drop_duplicates()
     if candidates.empty:
         return {'candidates':[],'note':'No development settings satisfy the constraint.'}
-    model = state['models']['classifiers'][state['models']['champion']]
+    scorer_name = state['models']['champion']
+    model = state['models']['classifiers'][scorer_name]
+    note_prefix = f'Ranked development-set settings using {scorer_name}'
     if not hasattr(model,'predict_proba'):
-        raise HTTPException(409,'Current champion supplies margins; probability search is unavailable.')
+        scorer_name = next((r['name'] for r in state['report']['classification'] if hasattr(state['models']['classifiers'][r['name']],'predict_proba')),None)
+        if scorer_name is None:
+            raise HTTPException(409,'No probability-scoring classifier is available for setting search.')
+        model = state['models']['classifiers'][scorer_name]
+        note_prefix = f'Ranked development-set settings using {scorer_name} (top validation classifier with probabilities; champion uses decision margins)'
     candidates = candidates.copy()
     candidates['probability'] = model.predict_proba(candidates[FEATURES])[:,1]
     candidates = candidates.sort_values(['probability','DESIBEL'],ascending=[False,True]).head(8)
     return {'candidates':candidates.to_dict('records'),
-        'note':'Ranked development-set settings using the fitted classifier; optimistic in-sample scores, not independent verification. Instrument readings co-vary and cannot be controlled independently.'}
+        'note':f'{note_prefix}; optimistic in-sample scores, not independent verification. Instrument readings co-vary and cannot be controlled independently.'}
 
 
 @app.get('/api/history')

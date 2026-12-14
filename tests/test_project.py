@@ -56,7 +56,11 @@ def test_predict_consistency_and_history(client):
     assert len(result['models'])==len(state['models']['classifiers'])
     assert 0<=result['agreement']<=1
     champion = result['champion']
-    assert champion['prediction']==int(champion['probability']>=.5)
+    if champion['score_type'] == 'probability':
+        assert champion['prediction']==int(champion['probability']>=.5)
+    else:
+        assert champion['probability'] is None
+        assert champion['prediction']==int(champion['margin']>=0)
     assert result['out_of_range']==[]
     history = client.get('/api/history').json()
     assert history[0]['inputs']['fuel']==p['fuel']
