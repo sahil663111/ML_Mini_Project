@@ -1,6 +1,6 @@
 {
   "project": "SONIC",
-  "generated_at": "2026-12-14T14:34:09.781340+00:00",
+  "generated_at": "2026-12-14T14:47:14.645214+00:00",
   "dataset": {
     "rows": 17442,
     "settings": 1026,
@@ -301,7 +301,7 @@
       "name": "SVM rbf",
       "validation_f1": 0.9564507348938487,
       "train_f1": 0.9712391537486594,
-      "seconds": 3.3120407999995223,
+      "seconds": 9.84933440000168,
       "accuracy": 0.9668760708166761,
       "precision": 0.9732302201070792,
       "recall": 0.958406561218512,
@@ -724,7 +724,7 @@
       "name": "KNN scaled",
       "validation_f1": 0.9505388228792484,
       "train_f1": 0.9681578433287752,
-      "seconds": 0.2289132999976573,
+      "seconds": 0.6736821000013151,
       "accuracy": 0.9591661907481439,
       "precision": 0.9699519230769231,
       "recall": 0.945518453427065,
@@ -783,7 +783,7 @@
       "name": "KNN tuned k=3",
       "validation_f1": 0.949433545178226,
       "train_f1": 0.9836065573770492,
-      "seconds": 0.15312810000250465,
+      "seconds": 0.24349179999990156,
       "accuracy": 0.9620217018846373,
       "precision": 0.9662322274881516,
       "recall": 0.955477445811365,
@@ -826,7 +826,7 @@
       "name": "SVM poly",
       "validation_f1": 0.9469098829294854,
       "train_f1": 0.9625012174929385,
-      "seconds": 2.6745565999990504,
+      "seconds": 5.507111099999747,
       "accuracy": 0.9620217018846373,
       "precision": 0.9651300236406619,
       "recall": 0.9566490919742238,
@@ -1249,7 +1249,7 @@
       "name": "KNN tuned k=11",
       "validation_f1": 0.9443219404630651,
       "train_f1": 0.9629049623177058,
-      "seconds": 0.29694459999882383,
+      "seconds": 0.3640838999999687,
       "accuracy": 0.9571673329525985,
       "precision": 0.9653317393903168,
       "recall": 0.9461042765084944,
@@ -1324,7 +1324,7 @@
       "name": "KNN tuned k=17",
       "validation_f1": 0.9389774601429357,
       "train_f1": 0.9534106546097897,
-      "seconds": 0.31921650000003865,
+      "seconds": 0.4647035000016331,
       "accuracy": 0.9580239862935466,
       "precision": 0.9648390941597139,
       "recall": 0.9484475688342121,
@@ -1423,7 +1423,7 @@
       "name": "Tree tuned depth=14",
       "validation_f1": 0.9369517543859649,
       "train_f1": 0.9760297426866256,
-      "seconds": 0.11761219999971217,
+      "seconds": 0.13265959999989718,
       "accuracy": 0.950028555111365,
       "precision": 0.9642424242424242,
       "recall": 0.9320445225541887,
@@ -1534,7 +1534,7 @@
       "name": "Decision tree",
       "validation_f1": 0.9284343295859611,
       "train_f1": 0.9656992084432717,
-      "seconds": 0.09680070000104024,
+      "seconds": 0.13631529999838676,
       "accuracy": 0.9454597372929754,
       "precision": 0.9582829504232164,
       "recall": 0.9285295840656121,
@@ -1749,7 +1749,7 @@
       "name": "KNN unscaled",
       "validation_f1": 0.9173098125689085,
       "train_f1": 0.9295387634936212,
-      "seconds": 0.12884049999775016,
+      "seconds": 0.3821641000031377,
       "accuracy": 0.9177612792689891,
       "precision": 0.9103528050896472,
       "recall": 0.9220855301698887,
@@ -1808,7 +1808,7 @@
       "name": "Tree tuned depth=7",
       "validation_f1": 0.9046831955922865,
       "train_f1": 0.9365997060264576,
-      "seconds": 0.0868878000001132,
+      "seconds": 0.10858229999575997,
       "accuracy": 0.9166190748143918,
       "precision": 0.9228930065750149,
       "recall": 0.9045108377270065,
@@ -2035,7 +2035,7 @@
       "name": "Logistic regression",
       "validation_f1": 0.9008608719800055,
       "train_f1": 0.8994396933058095,
-      "seconds": 0.08162670000092476,
+      "seconds": 0.23042399999394547,
       "accuracy": 0.9046259280411194,
       "precision": 0.9012273524254821,
       "recall": 0.9033391915641477,
@@ -2458,7 +2458,7 @@
       "name": "Logistic + PCA",
       "validation_f1": 0.8990011098779135,
       "train_f1": 0.8942194258749508,
-      "seconds": 0.08717459999752464,
+      "seconds": 0.2367348999978276,
       "accuracy": 0.9023415191319246,
       "precision": 0.8951939779965258,
       "recall": 0.9056824838898653,
@@ -2881,7 +2881,7 @@
       "name": "SVM linear",
       "validation_f1": 0.8985265499026966,
       "train_f1": 0.9006987501230194,
-      "seconds": 6.4250928000001295,
+      "seconds": 17.313353300000017,
       "accuracy": 0.9069103369503141,
       "precision": 0.9068945197407189,
       "recall": 0.9015817223198594,
@@ -3304,7 +3304,7 @@
       "name": "Tree tuned depth=4",
       "validation_f1": 0.8756695799266986,
       "train_f1": 0.8974128458695435,
-      "seconds": 0.08128470000156085,
+      "seconds": 0.0952876999945147,
       "accuracy": 0.8729297544260423,
       "precision": 0.8418201516793066,
       "recall": 0.9103690685413005,
@@ -3395,7 +3395,7 @@
       "name": "Gaussian Naive Bayes",
       "validation_f1": 0.8754951895868704,
       "train_f1": 0.8775227542540562,
-      "seconds": 0.07143469999937224,
+      "seconds": 0.18619459999899846,
       "accuracy": 0.8792118789263278,
       "precision": 0.8862815884476535,
       "recall": 0.8629173989455184,
@@ -3818,7 +3818,7 @@
       "name": "Multinomial Naive Bayes",
       "validation_f1": 0.8566657389368216,
       "train_f1": 0.8498963781703346,
-      "seconds": 0.055286000002524815,
+      "seconds": 0.16569880000315607,
       "accuracy": 0.8498001142204454,
       "precision": 0.8345609065155808,
       "recall": 0.8629173989455184,
@@ -4241,7 +4241,7 @@
       "name": "SVM sigmoid",
       "validation_f1": 0.7749178532311063,
       "train_f1": 0.7740365901128844,
-      "seconds": 4.925032399998599,
+      "seconds": 11.321566099999472,
       "accuracy": 0.7889777270131354,
       "precision": 0.7740656851642129,
       "recall": 0.8008201523140012,
@@ -4664,7 +4664,7 @@
       "name": "Majority baseline",
       "validation_f1": 0.0,
       "train_f1": 0.0,
-      "seconds": 0.09768980000080774,
+      "seconds": 0.5074179000002914,
       "accuracy": 0.4874357509994289,
       "precision": 0.4874357509994289,
       "recall": 1.0,
@@ -13039,28 +13039,32 @@
             "DISTANCE": 52.08955223880597,
             "FREQUENCY": 13.656716417910447,
             "DESIBEL": 88.76119402985074,
-            "AIRFLOW": 10.14228855721393
+            "AIRFLOW": 10.14228855721393,
+            "label": "Near \u00b7 Low-Hz \u00b7 Strong Flow"
           },
           {
             "cluster": 1,
             "DISTANCE": 59.71326164874552,
             "FREQUENCY": 36.10752688172043,
             "DESIBEL": 105.75268817204301,
-            "AIRFLOW": 12.096774193548388
+            "AIRFLOW": 12.096774193548388,
+            "label": "Near \u00b7 Mid-Hz \u00b7 Strong Flow"
           },
           {
             "cluster": 2,
             "DISTANCE": 150.38062283737025,
             "FREQUENCY": 15.986159169550174,
             "DESIBEL": 90.1833910034602,
-            "AIRFLOW": 3.879238754325259
+            "AIRFLOW": 3.879238754325259,
+            "label": "Far \u00b7 Low-Hz \u00b7 Mod Flow"
           },
           {
             "cluster": 3,
             "DISTANCE": 124.55252918287938,
             "FREQUENCY": 58.34241245136187,
             "DESIBEL": 99.1284046692607,
-            "AIRFLOW": 2.4214007782101166
+            "AIRFLOW": 2.4214007782101166,
+            "label": "Far \u00b7 High-Hz \u00b7 Calm Flow"
           }
         ]
       },
@@ -13077,28 +13081,32 @@
             "DISTANCE": 79.6774193548387,
             "FREQUENCY": 25.612903225806452,
             "DESIBEL": 87.75806451612904,
-            "AIRFLOW": 4.054838709677419
+            "AIRFLOW": 4.054838709677419,
+            "label": "Noise / Outliers"
           },
           {
             "cluster": 0,
             "DISTANCE": 101.88297872340425,
             "FREQUENCY": 31.01595744680851,
             "DESIBEL": 96.88829787234043,
-            "AIRFLOW": 7.328085106382979
+            "AIRFLOW": 7.328085106382979,
+            "label": "Mid-range \u00b7 Mid-Hz \u00b7 Mod Flow"
           },
           {
             "cluster": 1,
             "DISTANCE": 29.375,
             "FREQUENCY": 70.75,
             "DESIBEL": 95.9375,
-            "AIRFLOW": 0.83125
+            "AIRFLOW": 0.83125,
+            "label": "Near \u00b7 High-Hz \u00b7 Calm Flow"
           },
           {
             "cluster": 2,
             "DISTANCE": 177.5,
             "FREQUENCY": 69.75,
             "DESIBEL": 104.25,
-            "AIRFLOW": 0.48750000000000004
+            "AIRFLOW": 0.48750000000000004,
+            "label": "Far \u00b7 High-Hz \u00b7 Calm Flow"
           }
         ]
       },
@@ -13115,28 +13123,32 @@
             "DISTANCE": 147.18213058419244,
             "FREQUENCY": 15.412371134020619,
             "DESIBEL": 89.37800687285224,
-            "AIRFLOW": 3.716151202749141
+            "AIRFLOW": 3.716151202749141,
+            "label": "Far \u00b7 Low-Hz \u00b7 Mod Flow"
           },
           {
             "cluster": 1,
             "DISTANCE": 121.68032786885246,
             "FREQUENCY": 59.93032786885246,
             "DESIBEL": 98.7827868852459,
-            "AIRFLOW": 2.2733606557377053
+            "AIRFLOW": 2.2733606557377053,
+            "label": "Far \u00b7 High-Hz \u00b7 Calm Flow"
           },
           {
             "cluster": 2,
             "DISTANCE": 51.85,
             "FREQUENCY": 16.05,
             "DESIBEL": 89.62,
-            "AIRFLOW": 10.822000000000001
+            "AIRFLOW": 10.822000000000001,
+            "label": "Near \u00b7 Low-Hz \u00b7 Strong Flow"
           },
           {
             "cluster": 3,
             "DISTANCE": 67.73195876288659,
             "FREQUENCY": 34.75945017182131,
             "DESIBEL": 106.01030927835052,
-            "AIRFLOW": 11.534364261168385
+            "AIRFLOW": 11.534364261168385,
+            "label": "Near \u00b7 Mid-Hz \u00b7 Strong Flow"
           }
         ]
       },
@@ -13153,28 +13165,32 @@
             "DISTANCE": 125.12676056338029,
             "FREQUENCY": 51.177464788732394,
             "DESIBEL": 99.54647887323944,
-            "AIRFLOW": 3.528169014084507
+            "AIRFLOW": 3.528169014084507,
+            "label": "Far \u00b7 High-Hz \u00b7 Mod Flow"
           },
           {
             "cluster": 1,
             "DISTANCE": 141.14173228346456,
             "FREQUENCY": 13.0,
             "DESIBEL": 88.4251968503937,
-            "AIRFLOW": 3.6799212598425197
+            "AIRFLOW": 3.6799212598425197,
+            "label": "Far \u00b7 Low-Hz \u00b7 Mod Flow"
           },
           {
             "cluster": 2,
             "DISTANCE": 52.48847926267281,
             "FREQUENCY": 35.69124423963134,
             "DESIBEL": 106.61290322580645,
-            "AIRFLOW": 12.89815668202765
+            "AIRFLOW": 12.89815668202765,
+            "label": "Near \u00b7 Mid-Hz \u00b7 Strong Flow"
           },
           {
             "cluster": 3,
             "DISTANCE": 54.7,
             "FREQUENCY": 16.09,
             "DESIBEL": 89.755,
-            "AIRFLOW": 10.8545
+            "AIRFLOW": 10.8545,
+            "label": "Near \u00b7 Low-Hz \u00b7 Strong Flow"
           }
         ]
       },
@@ -13191,28 +13207,32 @@
             "DISTANCE": 43.878787878787875,
             "FREQUENCY": 28.675757575757576,
             "DESIBEL": 99.4969696969697,
-            "AIRFLOW": 12.683636363636365
+            "AIRFLOW": 12.683636363636365,
+            "label": "Near \u00b7 Mid-Hz \u00b7 Strong Flow"
           },
           {
             "cluster": 1,
             "DISTANCE": 127.26950354609929,
             "FREQUENCY": 11.648936170212766,
             "DESIBEL": 88.04964539007092,
-            "AIRFLOW": 4.650354609929078
+            "AIRFLOW": 4.650354609929078,
+            "label": "Far \u00b7 Low-Hz \u00b7 Mod Flow"
           },
           {
             "cluster": 2,
             "DISTANCE": 101.87919463087249,
             "FREQUENCY": 67.73154362416108,
             "DESIBEL": 99.08724832214764,
-            "AIRFLOW": 1.4140939597315436
+            "AIRFLOW": 1.4140939597315436,
+            "label": "Mid-range \u00b7 High-Hz \u00b7 Calm Flow"
           },
           {
             "cluster": 3,
             "DISTANCE": 139.81132075471697,
             "FREQUENCY": 36.2,
             "DESIBEL": 99.8377358490566,
-            "AIRFLOW": 5.469056603773585
+            "AIRFLOW": 5.469056603773585,
+            "label": "Far \u00b7 Mid-Hz \u00b7 Mod Flow"
           }
         ]
       }
@@ -22468,17 +22488,17 @@
     "elbow": [
       {
         "k": 1,
-        "inertia": 4104.0,
+        "inertia": 4103.999999999998,
         "silhouette": null
       },
       {
         "k": 2,
-        "inertia": 2629.6424574086673,
+        "inertia": 2629.642457408665,
         "silhouette": 0.34155471869733706
       },
       {
         "k": 3,
-        "inertia": 1739.687358945724,
+        "inertia": 1739.6873589457214,
         "silhouette": 0.37231934889848195
       },
       {
@@ -22488,22 +22508,22 @@
       },
       {
         "k": 5,
-        "inertia": 1055.0441099942677,
+        "inertia": 1055.0441099942682,
         "silhouette": 0.3726238434266548
       },
       {
         "k": 6,
-        "inertia": 903.1007131357462,
+        "inertia": 903.1007131357452,
         "silhouette": 0.3876477149513879
       },
       {
         "k": 7,
-        "inertia": 766.941825182542,
+        "inertia": 766.9418251825421,
         "silhouette": 0.3984135030282253
       },
       {
         "k": 8,
-        "inertia": 699.5139552303732,
+        "inertia": 699.5139552303734,
         "silhouette": 0.3662797992278514
       }
     ],
@@ -22569,5 +22589,5 @@
     "pandas": "3.1.2",
     "numpy": "2.5.5"
   },
-  "training_seconds": 40.193022100000235
+  "training_seconds": 88.0886840000021
 }

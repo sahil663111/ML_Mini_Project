@@ -171,6 +171,20 @@ def train():
         mask = labels != -1
         count = len(set(labels[mask]))
         profiles = settings.assign(cluster=labels).groupby('cluster')[NUMERIC].mean().reset_index().to_dict('records')
+        used_names = set()
+        for profile in profiles:
+            cid = int(profile['cluster'])
+            if cid == -1:
+                profile['label'] = 'Noise / Outliers'
+                continue
+            dist = 'Near' if profile['DISTANCE'] < 80 else ('Mid-range' if profile['DISTANCE'] <= 115 else 'Far')
+            freq = 'Low-Hz' if profile['FREQUENCY'] < 22 else ('Mid-Hz' if profile['FREQUENCY'] < 45 else 'High-Hz')
+            flow = 'Strong Flow' if profile['AIRFLOW'] >= 9 else ('Mod Flow' if profile['AIRFLOW'] >= 3 else 'Calm Flow')
+            label = f'{dist} · {freq} · {flow}'
+            if label in used_names:
+                label = f'{label} (#{cid})'
+            used_names.add(label)
+            profile['label'] = label
         cluster_rows.append(dict(name=name,clusters=count,noise=int((~mask).sum()),
             silhouette=silhouette_score(z[mask],labels[mask]) if count>1 and count<mask.sum() else None,
             homogeneity=homogeneity_score(truth,labels),completeness=completeness_score(truth,labels),profiles=profiles))
