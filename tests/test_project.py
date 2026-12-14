@@ -109,6 +109,10 @@ def test_vercel_entrypoint_and_temp_history_path(monkeypatch):
 
     config = tomllib.loads((ROOT / 'pyproject.toml').read_text(encoding='utf-8'))
     assert config['tool']['vercel']['entrypoint'] == 'backend.app:app'
+    deps = ' '.join(config['project']['dependencies'])
+    for pkg in ['fastapi', 'scikit-learn', 'pandas', 'numpy', 'openpyxl', 'joblib']:
+        assert pkg in deps
+    assert (ROOT / '.python-version').read_text(encoding='utf-8').strip() == '3.12'
 
     monkeypatch.delenv('VERCEL', raising=False)
     assert history_db_path() == ROOT / 'artifacts' / 'history.sqlite'
