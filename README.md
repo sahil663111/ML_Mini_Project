@@ -28,7 +28,7 @@ Use Python 3.12 and `requirements-lock.txt` to reproduce the installed package v
 | Workspace | Function |
 |---|---|
 | Overview | Real dataset counts, selected champion, validation leaderboard, evaluation protocol |
-| Prediction studio | Run all 18 classifiers on entered measurements; adjust threshold, inspect agreement and nearest development trial |
+| Prediction studio | Switch between Classification (18 classifiers) and Regression (10 airflow regressors); adjust threshold, inspect agreement, estimates and nearest development trial |
 | Setting search | Rank recorded development settings for fuel, size and maximum distance |
 | Model arena | Classification and regression results, ROC curves, confusion matrices, residuals, CSV export |
 | Data atlas | Feature dictionary, target balance, fuel profiles, correlations, data audit |

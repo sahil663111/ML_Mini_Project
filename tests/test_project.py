@@ -66,6 +66,22 @@ def test_predict_consistency_and_history(client):
     assert history[0]['inputs']['fuel']==p['fuel']
 
 
+def test_predict_regression_endpoint_and_validation(client):
+    p = payload(client)
+    reg_payload = {k: p[k] for k in ['distance', 'frequency', 'desibel']}
+    response = client.post('/api/predict/regression', json=reg_payload)
+    assert response.status_code == 200, response.text
+    result = response.json()
+    assert result['task'] == 'regression'
+    assert len(result['models']) == len(state['models']['regressors'])
+    assert result['champion']['name'] == state['report']['regression'][0]['name']
+    assert result['out_of_range'] == []
+    assert client.post('/api/predict/regression', json={**reg_payload, 'frequency': 0}).status_code == 422
+    assert client.post('/api/predict/regression', json={**reg_payload, 'fuel': 'gasoline'}).status_code == 422
+    history = client.get('/api/history').json()
+    assert history[0]['output']['task'] == 'regression'
+
+
 def test_threshold_and_margins(client):
     p = payload(client)
     lo = client.post('/api/predict',json={**p,'threshold':.05}).json()

@@ -70,6 +70,13 @@ class Trial(BaseModel):
     threshold: float = Field(default=.5,ge=.05,le=.95)
 
 
+class RegressionTrial(BaseModel):
+    model_config = ConfigDict(extra='forbid',allow_inf_nan=False)
+    distance: float = Field(ge=0,le=500)
+    frequency: float = Field(gt=0,le=500)
+    desibel: float = Field(ge=0,le=180)
+
+
 def trial_frame(trial):
     report = state['report']['dataset']
     if trial.fuel not in report['fuels'] or trial.size not in report['size_by_fuel'].get(trial.fuel,[]):
@@ -123,6 +130,30 @@ def predict(trial: Trial):
         nearest_trial={k:(nearest[k].item() if isinstance(nearest[k],np.generic) else nearest[k]) for k in FEATURES+['STATUS']},
         nearest_distance=float(np.sqrt(distances.loc[idx])),threshold=trial.threshold,
         note='Experimental estimate within one apparatus; classifier probabilities are not calibrated. Airflow regression is shown separately and does not replace the entered measurement.')
+    with connect() as db:
+        ensure_history_table(db)
+        cursor = db.execute('INSERT INTO predictions(created,inputs,output) VALUES (?,?,?)',
+            (datetime.now(timezone.utc).isoformat(),trial.model_dump_json(),json.dumps(output)))
+        output['id'] = cursor.lastrowid
+    return output
+
+
+@app.post('/api/predict/regression')
+def predict_regression(trial: RegressionTrial):
+    ready()
+    x = pd.DataFrame([{key: getattr(trial,key.lower()) for key in REG}])
+    ranges = state['report']['dataset']['ranges']
+    out_of_range = [c for c in REG if not ranges[c]['min']<=float(x.iloc[0][c])<=ranges[c]['max']]
+    models = [dict(name=row['name'],prediction=float(state['models']['regressors'][row['name']].predict(x)[0]),validation_rmse=row['validation_rmse']) for row in state['report']['regression']]
+    dev_settings = state['development'].drop_duplicates('setting_id')
+    spread = dev_settings[REG].std().replace(0,1)
+    distances = (((dev_settings[REG]-x.iloc[0][REG].astype(float))/spread)**2).sum(axis=1)
+    idx = distances.idxmin()
+    nearest = dev_settings.loc[idx]
+    output = dict(task='regression',champion=models[0],models=models,
+        nearest_setting={k:(nearest[k].item() if isinstance(nearest[k],np.generic) else nearest[k]) for k in REG+['AIRFLOW']},
+        nearest_distance=float(np.sqrt(distances.loc[idx])),out_of_range=out_of_range,
+        note='Setting-level airflow estimate from DISTANCE, FREQUENCY, and DESIBEL. Independent inputs may represent an unsupported apparatus combination.')
     with connect() as db:
         ensure_history_table(db)
         cursor = db.execute('INSERT INTO predictions(created,inputs,output) VALUES (?,?,?)',
