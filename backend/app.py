@@ -2,9 +2,12 @@
 import csv
 import io
 import json
+import os
 import sqlite3
+import tempfile
 from contextlib import asynccontextmanager
 from datetime import datetime, timezone
+from pathlib import Path
 from typing import Literal
 import joblib
 import numpy as np
@@ -18,10 +21,21 @@ from backend.train import ROOT, FEATURES, REG, NUMERIC, read_data, split_data
 state = {}
 
 
+def history_db_path():
+    artifacts = ROOT / 'artifacts'
+    if not os.environ.get('VERCEL') and artifacts.exists() and os.access(artifacts, os.W_OK):
+        return artifacts / 'history.sqlite'
+    return Path(tempfile.gettempdir()) / 'sonic-history.sqlite'
+
+
 def connect():
-    connection = sqlite3.connect(ROOT/'artifacts/history.sqlite')
+    connection = sqlite3.connect(history_db_path())
     connection.row_factory = sqlite3.Row
     return connection
+
+
+def ensure_history_table(db):
+    db.execute('CREATE TABLE IF NOT EXISTS predictions (id INTEGER PRIMARY KEY, created TEXT, inputs TEXT, output TEXT)')
 
 
 @asynccontextmanager
@@ -33,7 +47,7 @@ async def lifespan(app):
         train, validation, _ = split_data(frame)
         state['development'] = pd.concat([train,validation])
         with connect() as db:
-            db.execute('CREATE TABLE IF NOT EXISTS predictions (id INTEGER PRIMARY KEY, created TEXT, inputs TEXT, output TEXT)')
+            ensure_history_table(db)
     yield
 
 
@@ -110,6 +124,7 @@ def predict(trial: Trial):
         nearest_distance=float(np.sqrt(distances.loc[idx])),threshold=trial.threshold,
         note='Experimental estimate within one apparatus; classifier probabilities are not calibrated. Airflow regression is shown separately and does not replace the entered measurement.')
     with connect() as db:
+        ensure_history_table(db)
         cursor = db.execute('INSERT INTO predictions(created,inputs,output) VALUES (?,?,?)',
             (datetime.now(timezone.utc).isoformat(),trial.model_dump_json(),json.dumps(output)))
         output['id'] = cursor.lastrowid
@@ -146,6 +161,7 @@ def search(query: Search):
 def history():
     ready()
     with connect() as db:
+        ensure_history_table(db)
         rows = db.execute('SELECT * FROM predictions ORDER BY id DESC LIMIT 30').fetchall()
     return [dict(id=r['id'],created=r['created'],inputs=json.loads(r['inputs']),output=json.loads(r['output'])) for r in rows]
 

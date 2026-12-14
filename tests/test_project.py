@@ -101,3 +101,20 @@ def test_exports_and_frontend(client):
         assert client.get(route).status_code==200
 
 
+def test_vercel_entrypoint_and_temp_history_path(monkeypatch):
+    import tempfile
+    import tomllib
+    from pathlib import Path
+    from backend.app import history_db_path
+
+    config = tomllib.loads((ROOT / 'pyproject.toml').read_text(encoding='utf-8'))
+    assert config['tool']['vercel']['entrypoint'] == 'backend.app:app'
+
+    monkeypatch.delenv('VERCEL', raising=False)
+    assert history_db_path() == ROOT / 'artifacts' / 'history.sqlite'
+
+    monkeypatch.setenv('VERCEL', '1')
+    assert history_db_path() == Path(tempfile.gettempdir()) / 'sonic-history.sqlite'
+
+
+
